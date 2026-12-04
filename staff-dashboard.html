@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Angelica C. Edralin Dental Clinic | Staff Dashboard</title>
+  <link rel="stylesheet" href="styles.css?v=payments-earnings-page-only-20261125">
+</head>
+<body class="dashboard-page admin-dashboard">
+  <aside class="sidebar">
+    <a class="brand sidebar-brand" href="staff-dashboard.html">
+      <span class="brand-mark">A</span>
+      <span>ANGELICA C. EDRALIN<small>STAFF CONSOLE</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item" href="#manage-appointments"><span>Appointments</span></a>
+    <a class="nav-item" href="#schedule"><span>Schedule</span></a>
+    <a class="nav-item" href="#payments"><span>Payments</span></a>
+    <a class="nav-item" href="#patient-contacts"><span>Patient email contacts</span></a>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <strong>Clinic operations</strong>
+        <p>Keep schedules and records up to date.</p>
+        <span>Authorized staff</span>
+      </div>
+      <button class="nav-item logout" type="button" data-logout><span>Sign out</span></button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dash-top">
+      <div>
+        <span class="eyebrow">STAFF CONSOLE / OVERVIEW</span>
+        <h1>Clinic dashboard</h1>
+        <p class="muted">Monitor bookings, schedules, procedures, and payment records.</p>
+      </div>
+      <div class="admin-header-tools">
+        <button class="btn btn-primary report-download-button" id="downloadAllReports" type="button" aria-label="Download clinic reports as CSV" title="Download clinic reports as CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></button>
+        <span class="tiny muted" id="reportExportMessage" role="status" aria-live="polite"></span>
+        <button class="theme-toggle theme-icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+      </div>
+    </header>
+
+    <section id="overview" class="admin-overview">
+      <div class="stats-grid admin-stats">
+      <article class="stat-card">
+        <small>Total appointments</small>
+        <strong id="adminTotal">0</strong>
+        <span class="stat-foot">All recorded requests</span>
+      </article>
+      <article class="stat-card">
+        <small>Pending review</small>
+        <strong id="adminPending">0</strong>
+        <span class="stat-foot">Need a decision</span>
+      </article>
+      <article class="stat-card">
+        <small>Approved</small>
+        <strong id="adminApproved">0</strong>
+        <span class="stat-foot">Confirmed appointments</span>
+      </article>
+      <article class="stat-card">
+        <small>Recorded payments</small>
+        <strong id="adminPaid">PHP 0</strong>
+        <span class="stat-foot">Verified payments</span>
+      </article>
+      </div>
+
+      <section class="admin-widget-grid staff-overview-widgets" aria-label="Clinic summary">
+        <article class="panel widget-panel">
+          <div class="panel-heading"><div><span class="eyebrow">PATIENT RECORDS</span><h2>Patient totals</h2></div></div>
+          <div class="patient-total-block"><span id="patientsThisMonth">0</span><small>Patients this month</small></div>
+          <div class="patient-total-block all-time"><span id="patientsAllTime">0</span><small>Total patients all time</small></div>
+        </article>
+      </section>
+    </section>
+
+
+    <section id="manage-appointments" class="panel">
+      <div class="admin-widget-grid staff-appointment-widgets" aria-label="Upcoming and today's appointments">
+        <article class="panel widget-panel">
+          <div class="panel-heading"><div><span class="eyebrow">UP NEXT</span><h2>Next patient details</h2></div></div>
+          <div id="nextPatientDetails" class="next-patient-details"><p class="muted">No upcoming appointments.</p></div>
+        </article>
+        <article class="panel widget-panel">
+          <div class="panel-heading"><div><span class="eyebrow">TODAY</span><h2>Today's appointments <span class="widget-count" id="todayAppointmentCount">0</span></h2></div></div>
+          <div id="todayAppointments" class="today-appointment-list"><p class="muted">No appointments scheduled today.</p></div>
+        </article>
+      </div>
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">SCHEDULING</span>
+          <h2>Appointment requests</h2>
+          <p class="muted">Review each request and update its status.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="appointmentSearch" placeholder="Search patient or procedure..." aria-label="Search appointments">
+        <select id="statusFilter" aria-label="Filter status">
+          <option value="All">All statuses</option>
+          <option>Pending</option>
+          <option>Approved</option>
+          <option>Rejected</option>
+          <option>Completed</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Procedure</th>
+              <th>Preferred schedule</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminAppointments">
+            <tr><td colspan="6" class="empty-cell">No appointment requests yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="form-message" id="adminActionMessage" role="status"></div>
+    </section>
+
+    <section id="schedule" class="panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">CLINIC CALENDAR</span>
+          <h2>Appointment schedule</h2>
+          <p class="muted">Patient bookings and their status for the selected month. Daily capacity is limited to 10 patients.</p>
+        </div>
+        <div class="schedule-calendar-tools">
+          <div class="schedule-controls">
+            <button class="btn btn-outline btn-small" id="schedulePrev" type="button" aria-label="Previous month">Prev</button>
+            <strong id="scheduleMonth"></strong>
+            <button class="btn btn-outline btn-small" id="scheduleNext" type="button" aria-label="Next month">Next</button>
+          </div>
+        </div>
+      </div>
+      <div class="schedule-legend"><span><i class="calendar-dot approved-dot"></i>Approved</span><span><i class="calendar-dot pending-dot"></i>Pending</span><span><i class="calendar-dot completed-dot"></i>Completed</span><span><i class="calendar-dot holiday-dot"></i>Holiday</span><span><i class="calendar-dot closed-dot"></i>Clinic closed</span><span><i class="calendar-dot fully-booked-dot"></i>Fully booked (10)</span></div>
+      <div id="adminCalendar" class="admin-calendar"></div>
+      <div id="clinicClosureMessage" class="form-message" role="status" aria-live="polite"></div>
+      <p class="holiday-calendar-note">Select Edit day to mark a closure or holiday and add a notice for patients booked that day.</p>
+    </section>
+
+    <dialog class="proof-dialog closure-editor-dialog" id="clinicClosureDialog" aria-labelledby="clinicClosureDialogTitle">
+      <div class="proof-dialog-header">
+        <div>
+          <span class="eyebrow">APPOINTMENT SCHEDULE</span>
+          <h2 id="clinicClosureDialogTitle">Edit clinic date</h2>
+          <p class="muted" id="clinicClosureDialogDate"></p>
+        </div>
+        <button class="dialog-close" id="clinicClosureDialogClose" type="button" aria-label="Close closure editor">Ã—</button>
+      </div>
+      <form id="clinicClosureForm" class="form-stack">
+        <label for="clinicClosureLabel">Closure name
+          <input id="clinicClosureLabel" name="label" maxlength="120" placeholder="Clinic closed" required>
+        </label>
+        <label for="clinicClosureNotice">Notice shown on the patient calendar
+          <textarea id="clinicClosureNotice" name="message" rows="4" maxlength="1000" required placeholder="Explain why the clinic is closed and what the patient should do."></textarea>
+        </label>
+        <p class="tiny muted">Saving blocks this date in the patient booking calendar. Updates appear while the patient page is open.</p>
+        <p class="form-message closure-editor-status" id="clinicClosureEditorStatus" role="status" aria-live="polite"></p>
+        <div class="closure-editor-actions">
+          <button class="btn btn-outline btn-small" id="clinicClosureReopen" type="button" hidden>Reopen date</button>
+          <span class="closure-editor-spacer"></span>
+          <button class="btn btn-outline btn-small" id="clinicClosureCancel" type="button">Cancel</button>
+          <button class="btn btn-primary btn-small" id="clinicClosureSave" type="submit">Save closure</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="payments-earnings-row">
+<article class="panel widget-panel earnings-widget payments-earnings-widget">
+          <div class="panel-heading"><div><span class="eyebrow">VERIFIED PAYMENTS</span><h2>Earnings</h2></div></div>
+          <div class="earning-block">
+            <div class="earning-value-line"><strong id="earningsThisMonth">PHP 0</strong><span class="earning-trend" id="monthlyEarningsTrend" role="status" aria-label="Monthly earnings target status"><span class="earning-trend-arrow" aria-hidden="true">â†“</span><span class="earning-trend-label">Below target</span></span></div>
+            <small>This month Â· target &#8369;20,000</small>
+          </div>
+          <div class="earning-block">
+            <div class="earning-value-line"><strong id="earningsToday">PHP 0</strong><span class="earning-trend" id="dailyEarningsTrend" role="status" aria-label="Daily earnings target status"><span class="earning-trend-arrow" aria-hidden="true">â†“</span><span class="earning-trend-label">Below target</span></span></div>
+            <small>Today Â· target &#8369;2,500</small>
+          </div>
+          <div class="earning-block earning-previous"><strong id="earningsPreviousMonth">PHP 0</strong><small>Previous month</small></div>
+          <p class="tiny muted">Based on payments marked verified.</p>
+        </article>
+</div>
+<section id="payments" class="panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">TRANSACTION MONITORING</span>
+          <h2>Payment records</h2>
+          <p class="muted">Review the amount due and mark cash payments complete after receiving them.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Appointment</th>
+              <th>Method</th>
+              <th>Amount received (PHP)</th>
+              <th>Payment proof</th>
+              <th>Payment status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminPayments">
+            <tr><td colspan="7" class="empty-cell">No payment records yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="balance-section">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">ORTHODONTIC ACCOUNTS</span>
+            <h3>Braces patient balances</h3>
+            <p class="muted">Completed downpayments and adjustment payments reduce the estimated balance. Full payment clears it.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Patient</th><th>Braces type</th><th>Treatment estimate</th><th>Paid to date</th><th>Estimated balance</th></tr></thead>
+            <tbody id="adminPatientBalances"><tr><td colspan="5" class="empty-cell">No braces balances yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="balance-section">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">DENTAL PROCEDURE ACCOUNTS</span>
+            <h3>Other procedure balances</h3>
+            <p class="muted">Record a downpayment or full payment from the payment actions. Balances use the upper end of the published estimate until the clinic confirms the final fee.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Patient</th><th>Procedure</th><th>Appointment date</th><th>Estimated total</th><th>Paid to date</th><th>Estimated balance</th></tr></thead>
+            <tbody id="adminProcedureBalances"><tr><td colspan="6" class="empty-cell">No non-braces procedure balances yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="patient-contacts" class="panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">STAFF / PATIENT DIRECTORY</span>
+          <h2>Patient email contacts</h2>
+          <p class="muted">Choose a patient and return date, then write a message. Appointment details update to match that date.</p>
+        </div>
+      </div>
+      <div id="patientContactsList" class="patient-contact-list"><p class="muted">Loading patient contactsâ€¦</p></div>
+    </section>
+
+
+    <footer class="dash-footer">
+      Angelica C. Edralin Dental Clinic
+    </footer>
+  </main>
+  <dialog class="proof-dialog" id="paymentProofDialog" aria-labelledby="paymentProofTitle">
+    <div class="proof-dialog-header">
+      <div>
+        <span class="eyebrow">PAYMENT REVIEW</span>
+        <h2 id="paymentProofTitle">Proof of payment</h2>
+      </div>
+      <button class="dialog-close" id="paymentProofClose" type="button" aria-label="Close proof preview">Ã—</button>
+    </div>
+    <div class="proof-preview-frame">
+      <img id="paymentProofImage" alt="Patient's uploaded proof of payment" hidden>
+      <p class="muted" id="paymentProofError" hidden>This payment proof image could not be displayed. The uploaded file may be unavailable or corrupted.</p>
+    </div>
+  </dialog>
+  <dialog class="staff-payment-entry-dialog" id="staffPaymentEntryDialog" aria-labelledby="staffPaymentEntryTitle" aria-describedby="staffPaymentEntryMessage">
+    <form data-payment-entry-form>
+      <span class="eyebrow">PAYMENT RECORD</span>
+      <h2 id="staffPaymentEntryTitle" data-payment-entry-title>Record payment</h2>
+      <p id="staffPaymentEntryMessage" data-payment-entry-message></p>
+      <label for="staffPaymentEntryAmount"><span data-payment-entry-label>Amount received (PHP)</span>
+        <input id="staffPaymentEntryAmount" data-payment-entry-amount type="number" min="0.01" step="0.01" inputmode="decimal" required>
+      </label>
+      <div class="staff-payment-entry-actions">
+        <button class="btn staff-payment-cancel" type="button" data-payment-entry-cancel>Cancel</button>
+        <button class="btn btn-primary" type="submit">Save payment</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="staff-payment-notice-dialog" id="staffPaymentNoticeDialog" aria-labelledby="staffPaymentNoticeTitle" aria-describedby="staffPaymentNoticeMessage">
+    <div class="staff-payment-notice-content">
+      <span class="staff-payment-notice-mark" aria-hidden="true">!</span>
+      <h2 id="staffPaymentNoticeTitle">Check payment amount</h2>
+      <p id="staffPaymentNoticeMessage"></p>
+      <button class="btn btn-primary" id="staffPaymentNoticeClose" type="button">Review amount</button>
+    </div>
+  </dialog>
+  <div class="staff-notification-toast" id="staffNotificationToast" role="status" aria-live="polite" hidden></div>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="db-sync.js?v=hide-db-connected-badge-20261121"></script>
+  <script src="app.js?v=staff-appointments-default-no-analytics-20261125"></script>
+</body>
+</html>

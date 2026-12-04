@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angelica C. Edralin Dental Clinic | Patient Portal</title>
+  <link rel="stylesheet" href="styles.css?v=hero-badge-dark-contrast-20261124">
+</head>
+<body class="auth-page public-landing-page">
+  <div class="clinic-utility-bar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg> Mabini, Batangas</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Monday–Saturday · 8:00 AM–7:00 PM</span></div>
+  <header class="topbar public-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">A</span>
+      <span>ANGELICA C. EDRALIN
+        <small>Dental Clinic · Mabini, Batangas</small>
+      </span>
+    </a>
+    <nav class="public-nav" aria-label="Main navigation"><a href="#top">Home</a><a href="#clinic-services">Services</a><a href="#about">About us</a><a href="#clinic-contact">Contact</a></nav>
+    <button class="theme-toggle theme-icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg></button>
+  </header>
+
+  <main class="auth-layout" id="top">
+    <section class="auth-intro">
+      <div class="eyebrow">TRUSTED DENTAL CARE, CLOSE TO HOME</div>
+      <h1>Your smile,<br><em>our priority.</em></h1>
+      <p>Thoughtful dental care and a simpler way to request appointments, follow clinic updates, and keep your visits organized.</p>
+      <div class="trust-row">
+        <span>Easy appointment requests</span>
+        <span>Clear clinic updates</span>
+        <span>Patient-first dental care</span>
+      </div>
+      <div class="intro-note">
+        <span class="dot"></span> Here for the Mabini community
+      </div>
+    </section>
+
+    <section class="auth-card" id="patient-login-card">
+      <div class="card-kicker">PATIENT PORTAL</div>
+      <h2 id="patientAuthTitle">Welcome back</h2>
+      <p class="muted" id="patientAuthDescription">Sign in to manage your dental appointments.</p>
+
+      <form id="patientLogin" class="form-stack">
+        <label>Email address
+          <input type="email" id="patientEmail" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+        <label>Password
+          <span class="password-field">
+            <input type="password" id="patientPassword" placeholder="Enter your password" autocomplete="current-password" required minlength="4">
+            <button class="password-toggle" type="button" data-password-toggle="patientPassword" aria-label="Show password" aria-pressed="false">Show</button>
+          </span>
+        </label>
+        <button class="btn btn-primary" type="submit">
+          Sign in
+        </button>
+      </form>
+
+      <form id="patientRegister" class="form-stack" hidden>
+        <label>Full name<input type="text" id="registerName" placeholder="Your full name" autocomplete="name" required></label>
+        <label>Email address<input type="email" id="registerEmail" placeholder="you@example.com" autocomplete="email" required></label>
+        <label>Password<span class="password-field"><input type="password" id="registerPassword" placeholder="Create a password" autocomplete="new-password" required minlength="4"><button class="password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+      </form>
+
+      <div class="form-message" id="loginMessage" role="status"></div>
+      <div class="auth-divider" id="registerDivider"><span>NEW TO THE CLINIC?</span></div>
+      <button class="btn btn-outline" id="accountAction" type="button">Create patient account</button>
+      <button class="btn btn-outline" id="showLogin" type="button" hidden>Already have an account? Sign in</button>
+
+      <p class="tiny muted security-note">School prototype only. Do not enter real medical or payment information.</p>
+    </section>
+  </main>
+
+  <section class="public-service-section" id="clinic-services" aria-labelledby="clinicServicesTitle">
+    <div class="public-section-heading"><div><span class="eyebrow">CARE AT OUR CLINIC</span><h2 id="clinicServicesTitle">Dental services for every smile</h2><p>Explore our services and estimates. Final pricing is confirmed by the dentist after assessment.</p></div></div>
+    <div class="public-service-grid">
+      <button class="public-service-card" type="button" data-procedure="checkup" aria-haspopup="dialog"><span class="public-service-mark">01</span><h3>Dental check-up</h3><p>Routine oral health examination.</p><strong>₱300–₱700</strong><small>View service <span aria-hidden="true">→</span></small></button>
+      <button class="public-service-card" type="button" data-procedure="extraction" aria-haspopup="dialog"><span class="public-service-mark">02</span><h3>Tooth extraction</h3><p>Consultation and extraction service.</p><strong>₱500–₱3,000</strong><small>View service <span aria-hidden="true">→</span></small></button>
+      <button class="public-service-card" type="button" data-procedure="cleaning" aria-haspopup="dialog"><span class="public-service-mark">03</span><h3>Dental cleaning</h3><p>Professional cleaning appointment.</p><strong>₱800–₱1,500</strong><small>View service <span aria-hidden="true">→</span></small></button>
+      <button class="public-service-card" type="button" data-procedure="orthodontic" aria-haspopup="dialog"><span class="public-service-mark">04</span><h3>Orthodontic consultation</h3><p>Consultation for braces and alignment.</p><strong>₱300–₱700</strong><small>View service <span aria-hidden="true">→</span></small></button>
+      <button class="public-service-card" type="button" data-procedure="braces" aria-haspopup="dialog"><span class="public-service-mark">05</span><h3>Braces</h3><p>Six treatment options with estimates in the patient portal.</p><strong>Six types available</strong><small>View options <span aria-hidden="true">→</span></small></button>
+      <button class="public-service-card" type="button" data-procedure="whitening" aria-haspopup="dialog"><span class="public-service-mark">06</span><h3>Teeth whitening</h3><p>Cosmetic dental service consultation.</p><strong>₱6,000–₱15,000</strong><small>View service <span aria-hidden="true">→</span></small></button>
+    </div>
+  </section>
+
+  <dialog class="procedure-info-dialog" id="procedureInfoDialog" aria-labelledby="procedureInfoTitle">
+    <article class="procedure-info-panel">
+      <button class="procedure-info-close" type="button" data-procedure-close aria-label="Close procedure details">×</button>
+      <div class="procedure-info-art" id="procedureInfoArt"></div>
+      <div class="procedure-info-copy">
+        <span class="eyebrow" id="procedureInfoKicker">DENTAL SERVICE</span>
+        <h2 id="procedureInfoTitle"></h2>
+        <p class="procedure-info-description" id="procedureInfoDescription"></p>
+        <div class="procedure-info-estimate"><span>Estimated price</span><strong id="procedureInfoEstimate"></strong><small>Final pricing is confirmed by the dentist after assessment.</small></div>
+        <div class="procedure-info-includes"><strong>What to expect</strong><p id="procedureInfoExpect"></p></div>
+        <section class="brace-type-selector" id="braceTypeSelector" aria-labelledby="braceTypeSelectorTitle" hidden>
+          <div class="brace-type-selector-heading"><strong id="braceTypeSelectorTitle">Six braces types</strong><span>Choose a type to see details and estimates.</span></div>
+          <div class="brace-type-buttons" role="group" aria-label="Choose a braces type">
+            <button type="button" data-brace-option="metal" aria-pressed="false">Traditional Metal</button>
+            <button type="button" data-brace-option="ceramic" aria-pressed="false">Ceramic (Clear)</button>
+            <button type="button" data-brace-option="self-ligating" aria-pressed="false">Self-Ligating</button>
+            <button type="button" data-brace-option="lingual" aria-pressed="false">Lingual</button>
+            <button type="button" data-brace-option="aligners" aria-pressed="false">Clear Aligners</button>
+            <button type="button" data-brace-option="sapphire" aria-pressed="false">Sapphire</button>
+          </div>
+        </section>
+      </div>
+    </article>
+  </dialog>
+
+  <section id="about" class="panel patient-about landing-about">
+    <div class="panel-heading"><div><span class="eyebrow">GET TO KNOW US</span><h2>Care with compassion.</h2><p class="muted">Angelica C. Edralin Dental Clinic is here to make your dental visits welcoming, clear, and centered on your needs.</p></div></div>
+    <div class="patient-about-story"><div class="about-story-copy"><h3>Your comfort comes first</h3><p>We take time to understand your concerns, explain your care options, and help you plan your next visit. Our goal is to support your oral health with respectful, patient-focused care.</p><p>From your first appointment request through follow-up, the patient portal helps you keep track of your schedule and clinic updates.</p></div><aside class="about-care-note"><span class="eyebrow">OUR APPROACH</span><strong>Good care starts with listening.</strong><p>We’ll help you understand your options and what to expect at each visit.</p></aside></div>
+    <div class="patient-about-values"><article><span aria-hidden="true">01</span><div><strong>Patient-first care</strong><p>We listen to your concerns and treat you with respect.</p></div></article><article><span aria-hidden="true">02</span><div><strong>Clear guidance</strong><p>We explain appointment details and care options in a simple way.</p></div></article><article><span aria-hidden="true">03</span><div><strong>Care you can follow</strong><p>Use your portal to review appointments, payments, and clinic updates.</p></div></article></div>
+    <div class="landing-contact" id="clinic-contact"><div><span class="eyebrow">CONTACT THE CLINIC</span><h3>Phone and email</h3><p>Contact the clinic for appointment questions and other inquiries.</p></div><div class="landing-contact-details"><div><span>Phone</span><strong><a href="tel:+639693116816">09693116816</a></strong></div><div><span>Email</span><strong><a href="mailto:orthodentbs@gmail.com">orthodentbs@gmail.com</a></strong></div></div></div>
+    <section class="patient-about-map" aria-labelledby="landingClinicMapTitle"><div class="patient-about-map-heading"><div><span class="eyebrow">VISIT OUR CLINIC</span><h3 id="landingClinicMapTitle">Find us in Mabini</h3><p class="muted">Angelica C. Edralin Dental Clinic · Mabini, Batangas</p></div><a class="btn btn-outline btn-small" href="https://www.google.com/maps/search/?api=1&amp;query=Angelica%20C.%20Edralin%20Dental%20Clinic%2C%20Mabini%2C%20Batangas%2C%20Philippines" target="_blank" rel="noopener noreferrer">Open directions</a></div><iframe class="patient-about-map-frame" title="Map search for Angelica C. Edralin Dental Clinic in Mabini, Batangas" src="https://maps.google.com/maps?q=Angelica%20C.%20Edralin%20Dental%20Clinic%2C%20Mabini%2C%20Batangas%2C%20Philippines&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></section>
+    <div class="patient-about-journey"><span class="eyebrow">YOUR VISIT, STEP BY STEP</span><ol><li><strong>01</strong><span>Tell us what you need</span></li><li><strong>02</strong><span>Choose a convenient visit time</span></li><li><strong>03</strong><span>We confirm your appointment</span></li><li><strong>04</strong><span>Visit the clinic for your care</span></li></ol></div>
+  </section>
+
+  <footer class="site-footer public-site-footer">
+    <a class="brand" href="#top"><span class="brand-mark">A</span><span>ANGELICA C. EDRALIN<small>Dental Clinic · Mabini, Batangas</small></span></a>
+    <nav aria-label="Footer navigation"><a href="#clinic-services">Dental services</a><a href="#about">About the clinic</a><a href="#clinic-contact">Contact and directions</a><a href="#patient-login-card">Patient portal</a></nav>
+    © 2026 Angelica C. Edralin Dental Clinic
+    <span>Patient-centered dental care in Mabini</span>
+  </footer>
+
+  <script src="db-sync.js?v=mobile-payment-save-fix-20261122"></script>
+  <script src="app.js?v=patient-landing-clinic-redesign-20261124"></script>
+  <script src="procedure-info.js?v=braces-local-photos-20261124"></script>
+  <script src="patient-auth.js?v=patient-landing-clinic-redesign-20261124"></script>
+</body>
+</html>

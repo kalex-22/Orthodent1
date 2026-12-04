@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Angelica C. Edralin Dental Clinic | Patient Dashboard</title>
+  <link rel="stylesheet" href="styles.css?v=patient-amount-review-popup-20261124">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar">
+    <a class="brand sidebar-brand" href="patient-dashboard.html">
+      <span class="brand-mark">A</span>
+      <span>ANGELICA C. EDRALIN<small>PATIENT PORTAL</small></span>
+    </a>
+    <div class="nav-label">YOUR SPACE</div>
+    <nav class="patient-main-nav" aria-label="Patient portal">
+    <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav-item" href="#appointments">&#x25A4; <span>My appointments</span></a>
+    <a class="nav-item" href="#payments">◇ <span>Payments</span></a>
+
+    </nav>
+    <div class="sidebar-bottom">
+
+
+      <button class="nav-item logout" data-logout>↪ <span>Sign out</span></button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dash-top">
+      <div>
+        <span class="eyebrow" id="patientPageEyebrow">PATIENT PORTAL / OVERVIEW</span>
+        <h1 id="patientGreeting">Good day.</h1>
+        <p class="muted" id="patientPageDescription">Here is your dental care at a glance.</p>
+      </div>
+      <div class="patient-header-actions">
+        <div class="profile-chip">
+          <span class="avatar" id="patientAvatar">P</span>
+          <span>
+            <strong id="patientNameTop">Patient</strong>
+            <small>Patient account</small>
+          </span>
+        </div>
+        <button class="theme-toggle theme-icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+      </div>
+    </header>
+
+    <section id="overview" class="patient-view patient-overview">
+    <section class="welcome-banner">
+      <div>
+        <span class="eyebrow light">A HEALTHIER SMILE STARTS HERE</span>
+        <h2>Make time for your smile.</h2>
+        <p>Choose a service and send an appointment request. The clinic will confirm your schedule.</p>
+      </div>
+      <div class="banner-art" aria-hidden="true">
+        <svg viewBox="0 0 220 220" role="presentation">
+          <circle class="tooth-halo" cx="110" cy="110" r="78"></circle>
+          <path class="tooth-outline" d="M110 57c-18-15-49-7-48 24 1 23 10 34 16 55 6 22 9 47 21 47 9 0 7-35 18-35s9 35 18 35c12 0 15-25 21-47 6-21 15-32 16-55 1-31-30-39-48-24-7 6-7 6-14 0Z"></path>
+          <path class="tooth-detail" d="M84 83c5-8 14-11 23-8M136 83c-5-8-14-11-23-8"></path>
+          <path class="banner-sparkle sparkle-one" d="M36 43v24M24 55h24"></path>
+          <path class="banner-sparkle sparkle-two" d="M183 34v16M175 42h16"></path>
+          <circle class="banner-orbit-dot" cx="177" cy="157" r="4"></circle>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <small>Total requests</small>
+        <strong id="patientTotal">0</strong>
+        <span class="stat-foot">Your appointment records</span>
+      </article>
+      <article class="stat-card">
+        <small>Approved</small>
+        <strong id="patientApproved">0</strong>
+        <span class="stat-foot">Confirmed by the clinic</span>
+      </article>
+      <article class="stat-card">
+        <small>Pending</small>
+        <strong id="patientPending">0</strong>
+        <span class="stat-foot">Awaiting clinic review</span>
+      </article>
+    </section>
+
+    <section id="services" class="panel patient-services-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">CARE AT OUR CLINIC</span>
+          <h2>Dental procedures</h2>
+          <p class="muted">Explore our services and estimated fees. Final pricing is confirmed by the dentist after assessment.</p>
+        </div>
+      </div>
+      <div class="procedure-grid">
+        <a class="procedure-card patient-procedure-card" href="#book" data-service="Dental check-up"><span>01</span><h3>Dental check-up</h3><p>Routine oral health examination.</p><div class="procedure-estimate"><small>Estimated price</small><strong>₱300–₱700</strong></div><small class="procedure-choose">Choose this service →</small></a>
+        <a class="procedure-card patient-procedure-card" href="#book" data-service="Tooth extraction"><span>02</span><h3>Tooth extraction</h3><p>Consultation and extraction service.</p><div class="procedure-estimate"><small>Simple extraction estimate</small><strong>₱500–₱3,000</strong></div><small class="procedure-choose">Choose this service →</small></a>
+        <a class="procedure-card patient-procedure-card" href="#book" data-service="Dental cleaning"><span>03</span><h3>Dental cleaning</h3><p>Professional cleaning appointment.</p><div class="procedure-estimate"><small>Routine cleaning estimate</small><strong>₱800–₱1,500</strong></div><small class="procedure-choose">Choose this service →</small></a>
+        <a class="procedure-card patient-procedure-card" href="#book" data-service="Orthodontic consultation"><span>04</span><h3>Orthodontic consultation</h3><p>Braces and alignment consultation.</p><div class="procedure-estimate"><small>Initial consultation estimate</small><strong>₱300–₱700</strong></div><small class="procedure-choose">Choose this service →</small></a>
+        <a class="procedure-card patient-procedure-card" href="#book" data-braces-entry><span>05</span><h3>Types of Braces</h3><p>Choose a braces type and service for your treatment.</p><div class="procedure-estimate"><small>Six types available</small><strong>View estimates in booking</strong></div><small class="procedure-choose">Book this service →</small></a>
+        <a class="procedure-card patient-procedure-card" href="#book" data-service="Teeth whitening"><span>06</span><h3>Teeth whitening</h3><p>Cosmetic dental service consultation.</p><div class="procedure-estimate"><small>In-clinic session estimate</small><strong>₱6,000–₱15,000</strong></div><small class="procedure-choose">Choose this service →</small></a>
+      </div>
+    </section>
+
+    </section>
+
+    <section id="book" class="panel patient-view">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">PLAN YOUR VISIT</span>
+          <h2>Request an appointment</h2>
+          <p class="muted">Select a service and your preferred date and time.</p>
+        </div>
+        <button class="dialog-close" id="bookingDialogClose" type="button" aria-label="Close appointment form">×</button>
+      </div>
+
+      <form id="bookingForm" class="booking-grid">
+        <label id="procedureField"><span id="procedureLabelText">Dental procedure</span>
+          <select id="procedure" required>
+            <option value="">Choose a service</option>
+            <option>Dental check-up</option>
+            <option>Tooth extraction</option>
+            <option>Dental cleaning</option>
+            <option>Orthodontic consultation</option>
+            <option>Braces</option>
+            <option>Braces adjustment</option>
+            <option>Teeth whitening</option>
+          </select>
+        </label>
+        <div class="booking-selected-service" id="selectedProcedureSummary" hidden>
+          <small>Selected procedure</small>
+          <strong id="selectedProcedureName"></strong>
+        </div>
+
+        <div class="brace-type-choice" id="braceTypeChoice" hidden>
+          <div class="brace-section-heading">
+            <span class="brace-step-number">01</span>
+            <div><strong>Choose your braces</strong><small>Select a treatment type to view its estimated cost.</small></div>
+          </div>
+          <label for="braceType" id="braceTypeField">Braces type
+            <select id="braceType"><option value="">Choose a braces type</option></select>
+          </label>
+        </div>
+
+        <div class="brace-plan-details" id="bracePlanDetails" hidden>
+          <div class="brace-section-heading">
+            <span class="brace-step-number">02</span>
+            <div><strong>Monthly adjustment schedule</strong><small>Choose a recurring day for your follow-up adjustment.</small></div>
+          </div>
+          <label for="braceAdjustmentDay">Monthly adjustment day
+            <select id="braceAdjustmentDay" class="sr-only" aria-hidden="true" tabindex="-1"><option value="">Choose a day of the month</option></select>
+          </label>
+          <small id="braceAdjustmentScheduleNote">Estimated monthly adjustment: ₱1,000. Choose a recurring day from 1 to 28.</small>
+          <button class="brace-adjustment-day-trigger" id="braceAdjustmentDayTrigger" type="button" aria-expanded="false" aria-controls="braceAdjustmentDayPicker">Pick a day</button>
+          <div class="brace-adjustment-day-picker" id="braceAdjustmentDayPicker" hidden>
+            <table class="brace-adjustment-day-table" id="braceAdjustmentDayTable" aria-label="Choose the day each month for a braces adjustment">
+              <caption class="sr-only">Choose a recurring day of the month from 1 to 28</caption>
+              <tbody id="braceAdjustmentDays"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="date-picker-field">
+          <label for="appointmentDate">Preferred date</label>
+          <div class="date-input-wrap">
+            <input id="appointmentDate" type="text" readonly required placeholder="Choose an appointment date" aria-label="Choose an appointment date">
+            <button id="holidayCalendarToggle" class="calendar-toggle" type="button" aria-label="Open date calendar" aria-expanded="false" aria-controls="holidayCalendar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"></rect><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"></path></svg>
+            </button>
+          </div>
+          <div id="holidayCalendar" class="holiday-calendar" aria-label="Philippine holidays calendar" hidden></div>
+        </div>
+
+        <label>Preferred time
+          <select id="appointmentTime" required>
+            <option value="">Choose a procedure and date first</option>
+          </select>
+          <small id="appointmentDurationNote" class="muted">Clinic hours: 8:00 AM to 7:00 PM.</small>
+        </label>
+
+        <div class="payment-method-stack">
+          <label>Payment method
+            <select id="paymentMethod" required>
+              <option value="">Choose method</option>
+              <option>Cash at clinic</option>
+              <option>GCash (Online)</option>
+            </select>
+          </label>
+          <aside class="brace-payment-receipt" id="bracePaymentReceipt" aria-live="polite" hidden>
+            <span class="eyebrow">BRACES PAYMENT SUMMARY</span>
+            <div class="brace-receipt-line" id="braceDownPaymentLine"><span>Downpayment estimate</span><strong id="braceDownPaymentReceipt">—</strong></div>
+            <div class="brace-receipt-line" id="braceFullPaymentLine"><span>Full treatment estimate</span><strong id="braceFullPaymentReceipt">—</strong></div>
+            <div class="brace-receipt-line brace-monthly-receipt"><span>Monthly adjustment</span><strong>₱1,000</strong></div>
+            <label for="bracePaymentOption" id="bracePaymentOptionField">Payment option
+              <select id="bracePaymentOption">
+                <option value="Downpayment">Downpayment</option>
+                <option value="Full payment">Full payment</option>
+              </select>
+            </label>
+            <small id="bracePaymentAmountNote">Estimated amount will appear here.</small>
+          </aside>
+          <aside class="brace-payment-receipt procedure-payment-receipt" id="procedurePaymentReceipt" aria-live="polite" hidden>
+            <span class="eyebrow">PROCEDURE PAYMENT SUMMARY</span>
+            <div class="brace-receipt-line"><span>Downpayment (lowest listed price)</span><strong id="procedureDownPaymentEstimate">—</strong></div>
+            <div class="brace-receipt-line"><span>Estimated full payment</span><strong id="procedureFullPaymentEstimate">—</strong></div>
+            <label for="procedurePaymentOption">Payment option
+              <select id="procedurePaymentOption">
+                <option value="Downpayment">Downpayment</option>
+                <option value="Full payment">Full payment</option>
+              </select>
+            </label>
+            <small id="procedurePaymentAmountNote">Choose one of the five procedures to view its payment estimate.</small>
+          </aside>
+          <label id="paymentAmountField">Amount to pay (PHP)
+            <input id="paymentAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="Type the amount quoted by the clinic">
+          </label>
+        </div>
+
+        <div class="gcash-payment-info" id="gcashPaymentInfo" hidden>
+          <strong>Pay with GCash</strong>
+          <p>Scan this QR code using GCash or another app that supports InstaPay.</p>
+          <img class="gcash-payment-qr" src="images/gcashqr.jpeg" alt="Clinic payment QR code for GCash and InstaPay">
+        </div>
+
+        <label class="gcash-proof-upload" id="paymentProofField" for="paymentProofUpload" hidden>Upload payment receipt or proof
+          <input id="paymentProofUpload" type="file" accept="image/*">
+          <small>Choose a screenshot or photo of your payment confirmation (max 1.5 MB).</small>
+        </label>
+
+        <div class="full-width form-actions">
+          <p class="tiny muted">Your request stays pending until reviewed by clinic staff.</p>
+          <button class="btn btn-primary" type="submit">Submit request <span>→</span></button>
+        </div>
+      </form>
+      <div class="form-message" id="bookingMessage" role="status"></div>
+    </section>
+
+    <section id="appointments" class="panel patient-view">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">YOUR ACTIVITY</span>
+          <h2>My appointments</h2>
+        </div>
+        <label class="appointment-month-filter" for="appointmentMonthFilter">
+          <span>Month</span>
+          <select id="appointmentMonthFilter" aria-label="Filter appointments by month">
+            <option value="">All months</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Procedure</th>
+              <th>Date & time</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Amount due</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="patientAppointments">
+            <tr><td colspan="6" class="empty-cell">No appointments yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="payments" class="panel patient-view">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">PAYMENT RECORDS</span>
+          <h2>Payment information</h2>
+          <p class="muted">Choose cash at the clinic or GCash when submitting an appointment request.</p>
+        </div>
+      </div>
+      <div id="paymentCompletionNotice" class="payment-completion-notice" role="status" aria-live="polite" hidden></div>
+      <div class="payment-note">
+        <span class="payment-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+        <div>
+          <strong>Payment safety reminder</strong>
+          <p>GCash payments go directly to the clinic using its QR code. This portal does not process payments or ask for your GCash credentials.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dash-footer">
+      Angelica C. Edralin Dental Clinic · Mabini, Batangas
+      <span>Handle patient information confidentially.</span>
+    </footer>
+  </main>
+  <div class="payment-validation-overlay" id="paymentValidationModal" role="alertdialog" aria-modal="true" aria-labelledby="paymentValidationTitle" aria-describedby="paymentValidationMessage" hidden>
+    <section class="payment-validation-dialog">
+      <span class="payment-validation-icon" aria-hidden="true">!</span>
+      <h2 id="paymentValidationTitle">Check your payment amount</h2>
+      <p id="paymentValidationMessage" data-payment-error-message></p>
+      <div class="patient-receipt-summary" data-patient-receipt-summary hidden></div>
+      <div class="patient-receipt-actions">
+        <button class="receipt-print-button" type="button" data-receipt-print hidden title="Print this receipt or save it as a PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7V3h8v4M5 15H3V8h14v7h-2M6 12h8v5H6zM14 10h.01"/></svg><span>Download / Print</span></button>
+        <button class="btn btn-primary" type="button" data-payment-go-appointments hidden>Go to my appointments</button>
+        <button class="btn btn-primary" type="button" data-payment-error-close>Review amount</button>
+      </div>
+    </section>
+  </div>
+  <script src="db-sync.js?v=mobile-payment-save-fix-20261122"></script>
+  <script src="app.js?v=patient-downpayment-range-20261124"></script>
+</body>
+</html>

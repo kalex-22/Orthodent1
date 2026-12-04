@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angelica C. Edralin Dental Clinic | Staff Sign In</title>
+  <link rel="stylesheet" href="styles.css?v=staff-login-theme-icon-20261119">
+</head>
+<body class="auth-page admin-auth">
+  <header class="topbar">
+    <button class="theme-toggle theme-icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">A</span>
+      <span>ANGELICA C. EDRALIN
+        <small>Clinic management</small>
+      </span>
+    </a>
+  </header>
+
+  <main class="admin-auth-wrap">
+    <div class="admin-symbol">✦</div>
+    <div class="eyebrow">AUTHORIZED PERSONNEL ONLY</div>
+    <h1>Staff<br><em>sign in.</em></h1>
+    <p class="muted">Manage appointments, procedures, payment records, and clinic analytics.</p>
+
+    <form id="adminLogin" class="form-stack admin-form">
+      <label>Staff username
+        <input id="adminUsername" required placeholder="Enter username" autocomplete="username">
+      </label>
+      <label>Password
+        <span class="password-field">
+          <input id="adminPassword" required type="password" placeholder="Enter password" autocomplete="current-password">
+          <button class="password-toggle" type="button" data-password-toggle="adminPassword" aria-label="Show password" aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <button class="btn btn-primary" type="submit">
+        Access dashboard <span>→</span>
+      </button>
+    </form>
+
+    <div class="form-message" id="adminMessage" role="status"></div>
+
+    <div class="demo-credentials">
+      <strong>Staff account</strong><br>
+      <small>Staff accounts are issued by the administrator. Ask your administrator for your username and password.</small>
+    </div>
+  </main>
+
+  <footer class="site-footer">© 2026 Angelica C. Edralin Dental Clinic</footer>
+  <script src="db-sync.js?v=hide-db-connected-badge-20261121"></script>
+  <script src="app.js?v=xampp-mysql-20261120"></script>
+  <script src="staff-auth.js?v=xampp-mysql-20261120"></script>
+</body>
+</html>

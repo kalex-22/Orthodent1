@@ -1,0 +1,70 @@
+CREATE DATABASE IF NOT EXISTS orthodent_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE orthodent_db;
+
+CREATE TABLE IF NOT EXISTS patients (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_patients_email (email),
+  KEY idx_patients_name (display_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS staff_accounts (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_staff_name (display_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS administrator_accounts (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_admin_name (display_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS appointments (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_appointments_email (email),
+  KEY idx_appointments_name (display_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS clinic_closures (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_chat_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS account_activity (
+  record_key VARCHAR(191) NOT NULL PRIMARY KEY,
+  email VARCHAR(254) NULL,
+  display_name VARCHAR(191) NULL,
+  record_json LONGTEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_activity_email (email),
+  KEY idx_activity_name (display_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
